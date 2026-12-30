@@ -1,10 +1,10 @@
 # Ko'p Shop · Магазин освещения
 
-[**Открыть демо ↗**](https://f45m.github.io/kop-shop/)　 /　 [Каталог](https://f45m.github.io/kop-shop/catalog.html)　 /　 UZ · RU
+[**Открыть для просмотра ↗**](https://raw.githack.com/F45M/kop-shop/main/index.html)　 /　 [Каталог](https://raw.githack.com/F45M/kop-shop/main/catalog.html)　 /　 UZ · RU
 
 Выберите светильник, переключите дневной свет на вечерний и сравните варианты отделки. Добавьте модель в корзину и попробуйте оформить доставку или самовывоз.
 
-[![Магазин освещения — Ko'p Shop](preview.webp)](https://f45m.github.io/kop-shop/)
+[![Магазин освещения — Ko'p Shop](preview.webp)](https://raw.githack.com/F45M/kop-shop/main/index.html)
 
 Заказ остаётся в браузере. Деньги не списываются.
 
