@@ -19,12 +19,20 @@ async function check(browser,width,height){
   const close=async()=>{await p.keyboard.press('Escape');assert.equal(await p.locator('dialog').isVisible(),false)}
   const saved=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('kop-shop-v1')))
   const reload=async()=>{await p.reload();await p.evaluate(()=>document.fonts.ready)}
-  const fits=async()=>assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),width)
+  const fits=async()=>{
+    const [content,available]=await p.evaluate(()=>[document.documentElement.scrollWidth,document.documentElement.getBoundingClientRect().width])
+    assert.equal(content,available)
+    assert.ok(width-available>=0&&width-available<=20)
+  }
   p.setDefaultTimeout(3500)
   await p.goto(pathToFileURL(path.join(root,'index.html')).href)
   await p.evaluate(()=>document.fonts.ready)
   await fits()
   assert.equal(await p.locator('.type').count(),4)
+  if(width>=961){
+    assert.ok((await p.locator('footer').boundingBox()).height<=200)
+    assert.ok((await p.locator('.collection .grid').boundingBox()).width<=1401)
+  }
   const languageList=p.locator('#language-list')
   const globe=p.locator('[data-act=language]')
   assert.ok(await languageList.isHidden())
@@ -149,6 +157,12 @@ async function check(browser,width,height){
   await click('checkout')
   await click('fill')
   await fits()
+  if(width>=961){
+    const contact=await p.locator('.customer').boundingBox(), review=await p.locator('.review').boundingBox()
+    assert.ok(contact.x+contact.width<=review.x)
+    assert.ok(await p.locator('#confirm').evaluate(el=>el.getBoundingClientRect().bottom<=innerHeight))
+    if(width===1440)await shot('checkout-1440')
+  }
   if(width===390){
     await shot('checkout-390')
     await p.locator('#confirm').scrollIntoViewIfNeeded()

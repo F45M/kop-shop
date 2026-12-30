@@ -408,6 +408,7 @@ function checkout(){
   if(!b.items.length)return showCart()
   openPanel('checkout',t('Rasmiylashtirish','Оформление'),`<form id="checkout" autocomplete="off">
     <div class="scroll">
+    <div class="customer">
     <p class="note">${t('Buyurtma faqat brauzerda saqlanadi. Pul yechilmaydi.','Заказ сохранится только в браузере. Деньги не спишутся.')}</p>
     <div class="method">${[courier(),pickup()].map((s,i)=>`<label><input type="radio" name="method" value="${i}" ${i===+b.pickup?'checked':''}>${s}</label>`).join('')}</div>
     <p id="when">${when(b)}</p>
@@ -415,9 +416,11 @@ function checkout(){
     <label>${t('Ism','Имя')}<input name="client" required maxlength="80" pattern=".*\\S.*" placeholder="Aziza"></label>
     <label>${t('Telefon','Телефон')}<span class="phone">+998<input required type="tel" name="phone" inputmode="tel" placeholder="90 123 45 67" maxlength="20"></span></label>
     <label id="address" ${b.pickup?'hidden':''}>${t('Toshkentdagi manzil','Адрес в Ташкенте')}<input name="address" maxlength="200" ${b.pickup?'disabled':''} required pattern=".*\\S.*"></label>
+    </div>
+    <div class="review">
     <div class="formtitle"><b>${t('Buyurtma','Состав заказа')}</b>${btn('cart',t('O‘zgartirish','Изменить'),'line')}</div>
     ${lines(b)}<div id="cost">${totals(b)}</div><p>${pay()}</p>
-    <button class="primary" id="confirm">${t('Buyurtmani tasdiqlash','Подтвердить заказ')}${icon('arrow')}</button></div></form>`)
+    <button class="primary" id="confirm">${t('Buyurtmani tasdiqlash','Подтвердить заказ')}${icon('arrow')}</button></div></div></form>`)
   const form=$('#checkout')
   form.onchange=e=>{
     if(e.target.name!=='method')return
