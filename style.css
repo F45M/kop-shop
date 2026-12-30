@@ -301,7 +301,7 @@ a.tool{display:inline-flex;align-items:center;justify-content:center}
 .type h3{margin-top:18px}
 .teaser,.storylead,.notes,.support{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:min(5vw,76px)}
 .teaser{border-top:1px solid var(--line);padding-right:var(--edge)}
-.teaser img,.storylead img,.support img{width:100%;height:auto}
+.teaser img,.storylead img{width:100%;height:auto}
 .teaser p,.story p{font-size:clamp(16px,1.18vw,18px);max-width:55ch}
 .teaser p,.notes p{margin:22px 0}
 .teaser>div{padding:32px 0}
@@ -325,6 +325,7 @@ body[data-page=favorites] h1,.storylead h1{margin-bottom:28px}
 .methods p,.support p{margin-top:8px}
 .methods b{font-weight:550;font-size:18px}
 .support{align-items:start}
+.support .scene{grid-area:auto;height:auto;min-height:0;aspect-ratio:1402/1122}
 .support summary{font-size:clamp(16px,1.3vw,19px);letter-spacing:-.025em}
 .support details{padding:16px 0}
 .support details:first-child{padding-top:0}
@@ -372,7 +373,7 @@ body[data-page=favorites] h1,.storylead h1{margin-bottom:28px}
   .methods section div{grid-column:1/-1}
   .methods b{font-size:16px}
   .notes{padding-top:26px}
-  .support img{display:none}
+  .support .scene{display:none}
   .map{grid-template-columns:1fr 1fr;gap:26px 16px;padding-top:24px}
   .map nav{grid-row:auto;grid-column:1/-1;grid-template-columns:1fr 1fr;gap:14px 16px;border-bottom:1px solid var(--line);padding-bottom:24px}
   .map div a:first-child{margin:0}

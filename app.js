@@ -119,12 +119,13 @@ function footer(){
   <div class="footmeta"><span>© Ko'p Shop</span><a href="sitemap.html">${titleFor('sitemap')}</a></div>`
 }
 const buy=(o,cls='')=>btn('add:'+o.sku,stock(o)?t('Savatga qo‘shish','В корзину')+icon('bag'):t('Sotib bo‘lindi','Распродано'),'primary '+cls,stock(o)?'':'disabled')
+const lampScene=()=>`<div class="scene">
+  <img fetchpriority="high" src="assets/day.webp" alt="${t('Deraza yonidagi sharsimon chiroq','Шарообразная лампа у окна')}">
+  <img src="assets/night.webp" alt="">
+</div>`
 function hero(){
   return `<section class="hero">
-    <div class="scene">
-      <img fetchpriority="high" src="assets/day.webp" alt="${t('Deraza yonidagi sharsimon chiroq','Шарообразная лампа у окна')}">
-      <img src="assets/night.webp" alt="">
-    </div>
+    ${lampScene()}
     <div class="intro">
       <h1>${t('Bir chiroq.<br>Ikki kayfiyat','Одна лампа.<br>Два настроения')}<span>.</span></h1>
     </div>
@@ -214,7 +215,7 @@ function help(){
     [t('Buyurtma qayerda saqlanadi?','Где найти заказ?'),t('Oxirgi buyurtma shu brauzerda saqlanadi. Havola sahifa pastida paydo bo‘ladi.','Последний заказ хранится в этом браузере. После оформления ссылка появится внизу страницы.')]
   ]
   return `<section class="story">${crumbs(titleFor('help'))}<h1>${titleFor('help')}</h1>
-    <div class="support"><img src="assets/night.webp" alt="Oy 01"><div>
+    <div class="support">${lampScene()}<div>
     ${questions.map(([q,a],i)=>`<details ${i===0?'open':''}><summary>${q}${icon('plus')}</summary><p>${a}</p></details>`).join('')}
     <details id="storage"><summary>${t('Saqlangan ma’lumotlarni qanday o‘chiraman?','Как удалить сохранённые данные?')}${icon('plus')}</summary>
     <p>${t('Savat, saqlangan chiroqlar va oxirgi buyurtmani shu brauzerdan o‘chirishingiz mumkin. Til va mavzu saqlanadi.','Из этого браузера можно удалить корзину, избранное и последний заказ. Язык и тема сохранятся.')}</p>
